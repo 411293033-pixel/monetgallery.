@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>克勞德·莫內 Claude Monet | 藝術與光影研究</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+    
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            scroll-padding-top: 70px; 
+        }
+
+        :root {
+            --primary-blue: #5d7a8c;
+            --bg-ivory: #fdfcf8;
+            --text-main: #333;
+            --accent-gold: #c5a47e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--text-main);
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10000;
+        }
+
+        .logo { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; font-weight: bold; color: var(--primary-blue); }
+        .nav-links { display: flex; list-style: none; gap: 25px; margin: 0; align-items: center; }
+        .nav-links a, .dropbtn { 
+            text-decoration: none; 
+            color: var(--text-main); 
+            font-weight: 500; 
+            transition: 0.3s; 
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            padding: 10px 0;
+        }
+        .nav-links a:hover, .dropdown:hover .dropbtn { color: var(--primary-blue); }
+
+      
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            top: 100%; 
+            left: 0;
+            overflow: hidden;
+            z-index: 10001;
+        }
+
+      
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 12px 16px;
+            display: block;
+            font-size: 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid #f9f9f9;
+            transition: background 0.3s;
+        }
+        .dropdown-content a:hover { background-color: #f1f1f1; color: var(--primary-blue); }
+
+       
+        section {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            scroll-snap-stop: always; 
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .hero-section {
+            background-image: url('Claude_Monet,_Impression,_soleil_levant.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .quote-section { background-color: #fff; padding: 0 10%; text-align: center; }
+        .quote-section h2 { font-family: 'Noto Serif TC', serif; font-size: 2rem; color: var(--primary-blue); max-width: 900px; margin: 0 auto; line-height: 1.6; }
+
+       
+        #about { background-color: var(--bg-ivory); }
+        .timeline-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 50px;
+        }
+        .timeline-container::before { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: #ccc; z-index: 1; }
+
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            width: 22%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+        }
+      
+        .timeline-item:hover { transform: scale(1.1); z-index: 10; }
+
+        .timeline-year { font-family: 'Noto Serif TC', serif; font-size: 1.8rem; font-weight: bold; color: var(--primary-blue); margin-bottom: 30px; }
+        .timeline-dot { width: 20px; height: 20px; background: #fff; border: 4px solid var(--accent-gold); border-radius: 50%; margin: 10px 0; transition: 0.3s; }
+        .timeline-item:hover .timeline-dot { background: var(--accent-gold); box-shadow: 0 0 15px var(--accent-gold); }
+
+        .timeline-content {
+            margin-top: 30px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            min-height: 100px;
+            transition: 0.3s;
+        }
+        .timeline-item:hover .timeline-content { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+        .timeline-item:nth-child(even) { flex-direction: column-reverse; }
+        .timeline-item:nth-child(even) .timeline-year { margin-bottom: 0; margin-top: 30px; }
+        .timeline-item:nth-child(even) .timeline-content { margin-top: 0; margin-bottom: 30px; }
+
+       
+        #exhibition { background-color: #f4f7f6; width: 100vw; }
+        .carousel-container { width: 100%; overflow: hidden; padding: 50px 0; position: relative; }
+        .carousel-track { display: flex; animation: infiniteScroll 35s linear infinite; width: fit-content; }
+        .carousel-container:hover .carousel-track { animation-play-state: paused; }
+        @keyframes infiniteScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        .exhibit-card { 
+            background: #fff; width: 320px; min-height: 250px; margin: 0 20px; padding: 35px 25px; 
+            border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            flex-shrink: 0; display: flex; flex-direction: column; justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        .exhibit-card:hover { transform: scale(1.15); box-shadow: 0 15px 40px rgba(0,0,0,0.15); z-index: 10; }
+        
+        footer { position: absolute; bottom: 20px; width: 100%; text-align: center; color: #888; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .timeline-container { flex-direction: column; align-items: flex-start; height: auto; }
+            .timeline-container::before { display: none; }
+            .timeline-item { width: 100%; flex-direction: row !important; text-align: left; margin-bottom: 30px; }
+            .timeline-year { margin: 0 20px 0 0 !important; font-size: 1.2rem; width: 80px; }
+            .timeline-content { margin: 0 !important; flex: 1; }
+            section { height: auto; min-height: 100vh; padding: 50px 0; }
+        }
+       
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    text-align: left;
+    border-radius: 4px;
+}
+
+
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+}
+
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: var(--primary-blue);
+}
+
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CLAUDE MONET</div>
+        <ul class="nav-links">
+            <li><a href="#hero">首頁</a></li>
+            <li><a href="#about">生平</a></li>
+            <li><a href="#exhibition">展覽資訊</a></li>
+            <li><a href="portfolio.html" target="_blank">作品集</a></li>
+            <li class="dropdown">
+                <span class="dropbtn">印象派 ▾</span>
+               <div class="dropdown-content">
+    <a href="renoir-intro.html">雷諾瓦</a>
+    <a href="#">馬內</a>
+    <a href="#">畢沙羅</a>
+    <a href="#">莫里索</a>
+</div>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="hero-section"></section>
+
+    <section id="quote" class="quote-section">
+        <h2>「我追尋著光，哪怕只是在那裡停留一瞬。」</h2>
+        <p style="font-size: 1.2rem; color: #777; margin-top: 30px;">— 克勞德·莫內 (1840-1926)</p>
+    </section>
+
+    <section id="about">
+        <h1 style="font-family: 'Noto Serif TC', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 10px;">莫內生平</h1>
+        <div class="timeline-container">
+            <div class="timeline-item"><div class="timeline-year">1840</div><div class="timeline-dot"></div><div class="timeline-content">出生於巴黎。早期從事諷刺漫畫，後受布丹引導開啟寫生之路。</div></div>
+            <div class="timeline-item"><div class="timeline-year">1872</div><div class="timeline-dot"></div><div class="timeline-content">創作《印象·日出》，標誌著印象派運動正式定義與啟動。</div></div>
+            <div class="timeline-item"><div class="timeline-year">1890</div><div class="timeline-dot"></div><div class="timeline-content">堅持「瞬間性」捕捉，開展《乾草堆》與《魯昂大教堂》系列研究。</div></div>
+            <div class="timeline-item"><div class="timeline-year">1926</div><div class="timeline-dot"></div><div class="timeline-content">定居吉維尼。受白內障困擾仍以記憶感官完成磅礴的《睡蓮》系列。</div></div>
+        </div>
+    </section>
+
+    <section id="exhibition">
+        <h1 style="font-family: 'Noto Serif TC', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 40px;">全球巡迴展覽資訊</h1>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="exhibit-card"><h2>臺北市立美術館</h2><p>《光影的對話：莫內特展》</p><p>2026.01.01 — 06.30</p></div>
+                <div class="exhibit-card"><h2>巴黎橘園美術館</h2><p>《永恆睡蓮：大裝飾畫展》</p><p>全年開放 / 法國</p></div>
+                <div class="exhibit-card"><h2>倫敦國家美術館</h2><p>《莫內與倫敦河景》</p><p>2026.03.15 — 08.20 / 英國</p></div>
+                <div class="exhibit-card"><h2>東京西洋美術館</h2><p>《莫內：連作的迴響》</p><p>2026.05.01 — 09.15 / 日本</p></div>
+                <div class="exhibit-card"><h2>紐約大都會博物館</h2><p>《莫內的法蘭西風景》</p><p>2026.07.10 — 11.30 / 美國</p></div>
+                <div class="exhibit-card"><h2>臺北市立美術館</h2><p>《光影的對話：莫內特展》</p><p>2026.01.01 — 06.30</p></div>
+                <div class="exhibit-card"><h2>巴黎橘園美術館</h2><p>《永恆睡蓮：大裝飾畫展》</p><p>全年開放 / 法國</p></div>
+                <div class="exhibit-card"><h2>倫敦國家美術館</h2><p>《莫內與倫敦河景》</p><p>2026.03.15 — 08.20 / 英國</p></div>
+                <div class="exhibit-card"><h2>東京西洋美術館</h2><p>《莫內：連作的迴響》</p><p>2026.05.01 — 09.15 / 日本</p></div>
+                <div class="exhibit-card"><h2>紐約大都會博物館</h2><p>《莫內的法蘭西風景》</p><p>2026.07.10 — 11.30 / 美國</p></div>
+            </div>
+        </div>
+        <footer>&copy; 2026 莫內藝術專案研究  </footer>
+    </section>
+
+</body>
+</html>

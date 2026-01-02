@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莫內經典作品集 | 藝術與視覺研究</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdfcf8;
+            color: #333;
+            font-family: 'Noto Serif TC', serif;
+            margin: 0;
+            padding: 50px 10%;
+            text-align: center;
+        }
+        h1 { 
+            color: #5d7a8c; 
+            border-bottom: 2px solid #5d7a8c; 
+            padding-bottom: 15px;
+            letter-spacing: 5px;
+        }
+        .gallery {
+            display: grid;
+           
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .art-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .art-card {
+            background: #fff;
+            padding: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .art-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        
+        .art-card img {
+            width: 100%;
+            height: 220px; 
+            object-fit: cover; 
+            border-bottom: 1px solid #eee;
+        }
+        
+        .art-title {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #5d7a8c;
+            font-size: 1.1rem;
+        }
+        .art-hint {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: auto; 
+            padding-top: 10px;
+        }
+        .back-btn {
+            margin-top: 60px;
+            display: inline-block;
+            text-decoration: none;
+            color: #5d7a8c;
+            border: 1px solid #5d7a8c;
+            padding: 10px 30px;
+        }
+      
+    </style>
+</head>
+<body>
+
+    <h1>CLAUDE MONET 作品選集</h1>
+    <p>透過莫內不同時期的創作，觀察其視覺感知的演化與光影表現手法之變遷。</p>
+
+    <div class="gallery">
+        <a href="bridge-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="unnamed.jpg" alt="吉維尼花園的日本古橋">
+                <div class="art-title">《吉維尼花園的日本古橋》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="waterlilies-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="images.png" alt="睡蓮">
+                <div class="art-title">《睡蓮》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="woman-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg" alt="撐傘的女人">
+                <div class="art-title">《撐傘的女人》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="sunrise-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="Claude_Monet,_Impression,_soleil_levant.jpg" alt="印象·日出">
+                <div class="art-title">《印象·日出》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="station-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="下載.jpg" alt="聖拉扎爾火車站">
+                <div class="art-title">《聖拉扎爾火車站》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="haystacks-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="乾草堆.jpg" alt="乾草堆">
+                <div class="art-title">《乾草堆》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="cathedral-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="魯昂大教堂.jpg" alt="魯昂大教堂">
+                <div class="art-title">《魯昂大教堂》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+
+        <a href="poppies-detail.html" class="art-link">
+            <div class="art-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Claude_Monet_037.jpg" alt="罌粟花田">
+                <div class="art-title">《罌粟花田》</div>
+                <div class="art-hint">點擊進入深度解析</div>
+            </div>
+        </a>
+    </div>
+
+    <a href="javascript:window.close();" class="back-btn">← 返回莫內作品選集</a>
+
+</body>
+</html>
